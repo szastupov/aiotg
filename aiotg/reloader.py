@@ -15,7 +15,13 @@ class Handler(EventHandler):
     _future_resolved = False
 
     # Common filetypes to watch
-    patterns = ["*.py", "*.txt", "*.aiml", "*.json", "*.cfg", "*.xml", "*.html"]
+    # watchdog 7 matches "*.py" only at the top of the watched directory,
+    # so each pattern also gets a "**/" form for the subdirectories
+    patterns = [
+        prefix + ext
+        for ext in ("*.py", "*.txt", "*.aiml", "*.json", "*.cfg", "*.xml", "*.html")
+        for prefix in ("", "**/")
+    ]
 
     def __init__(self, loop, *args, **kwargs):
         self.loop = loop
